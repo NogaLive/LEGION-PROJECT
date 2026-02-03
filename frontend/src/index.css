@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700;800&display=swap');
+@import "tailwindcss";
+
+/* --- DEFINICIÓN DEL TEMA (Tailwind v4) --- */
+@theme {
+  /* Colores Personalizados */
+  --color-legion-dark: #09090b;
+  --color-legion-card: #18181b;
+  --color-legion-hover: #27272a;
+  --color-legion-accent: #8b5cf6;
+  --color-legion-secondary: #ec4899;
+  --color-legion-muted: #a1a1aa;
+
+  /* Tipografía */
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+
+  /* Animaciones */
+  --animate-fade-in: fadeIn 0.2s ease-out;
+  --animate-slide-up: slideUp 0.3s ease-out;
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { transform: translateY(10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}
+
+/* --- ESTILOS GLOBALES --- */
+:root {
+  color-scheme: dark;
+}
+
+body {
+  /* Ahora sí reconocerá bg-legion-dark porque lo definimos arriba en @theme */
+  @apply bg-legion-dark text-gray-100 font-sans antialiased overflow-x-hidden;
+}
+
+/* Títulos con fuente Outfit */
+h1, h2, h3, h4, h5, h6 {
+  @apply font-heading;
+}
+
+/* Scrollbar Personalizado */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-legion-dark;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-800 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-legion-accent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
